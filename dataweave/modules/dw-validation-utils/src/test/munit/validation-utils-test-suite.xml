@@ -695,4 +695,150 @@
         </munit:validation>
     </munit:test>
 
+    <!-- ==================== Type checks, unknown fields, strict mode ==================== -->
+
+    <munit:test name="test-isType-number-as-text"
+                description="isType rejects a number sent as text">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::isType("ten", "number", "amount")
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(false)]"/>
+            <munit-tools:assert-that
+                expression="#[payload.error]"
+                is="#[MunitTools::equalTo('amount must be of type number, got string')]"/>
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="test-isType-integer"
+                description="isType rejects a fraction for integer">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::isType(2.5, "integer", "qty")
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(false)]"/>
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="test-noUnknownFields"
+                description="noUnknownFields lists fields outside the allowed list">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::noUnknownFields({ a: 1, b: 2, c: 3 }, ["a", "b"])
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(false)]"/>
+            <munit-tools:assert-that
+                expression="#[payload.unknown[0]]"
+                is="#[MunitTools::equalTo('c')]"/>
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="test-validateAll-range-on-text"
+                description="validateAll reports a type error when min/max meets a non-number">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::validateAll({ amount: "ten" }, { amount: { required: true, min: 1, max: 500 } })
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(false)]"/>
+            <munit-tools:assert-that
+                expression="#[sizeOf(payload.errors)]"
+                is="#[MunitTools::equalTo(1)]"/>
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="test-validateAll-optional-missing"
+                description="validateAll skips a missing optional field">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::validateAll({}, { status: { oneOf: ["ACTIVE"] }, age: { min: 1 } })
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(true)]"/>
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="test-validateAll-strict-unknown-field"
+                description="validateAll in strict mode rejects a field with no rule">
+        <munit:execution>
+            <ee:transform>
+                <ee:message>
+                    <ee:set-payload><![CDATA[
+                        %dw 2.0
+                        import modules::ValidationUtils
+                        output application/json
+                        ---
+                        ValidationUtils::validateAll({ name: "John", force: true }, { name: { required: true } }, true)
+                    ]]></ee:set-payload>
+                </ee:message>
+            </ee:transform>
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that
+                expression="#[payload.valid]"
+                is="#[MunitTools::equalTo(false)]"/>
+            <munit-tools:assert-that
+                expression="#[payload.errors[0].field]"
+                is="#[MunitTools::equalTo('force')]"/>
+        </munit:validation>
+    </munit:test>
+
 </mule>

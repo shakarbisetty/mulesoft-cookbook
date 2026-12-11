@@ -84,7 +84,7 @@ Browse all 104 patterns: **[dataweave/](dataweave/)**
 - [Anti-Patterns & Common Mistakes](dataweave/anti-patterns/common-mistakes.md)
 - [DW 1.0 to 2.0 Migration Guide](dataweave/anti-patterns/dw1-vs-dw2-migration.md)
 - [MEL to DataWeave Guide](dataweave/anti-patterns/mel-to-dataweave.md)
-- [7 Exchange Modules](dataweave/#anypoint-exchange-modules) (96 functions, 213 MUnit tests)
+- [7 Exchange Modules](dataweave/#anypoint-exchange-modules) (99 functions, 219 MUnit tests)
 - [Playground Tips](dataweave/playground/)
 
 ### Error Handling (51 recipes)
