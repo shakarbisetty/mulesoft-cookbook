@@ -1,0 +1,28 @@
+[
+  {
+    "level": "error",
+    "schema": { "loadingURI": "file:/schemas/refund-schema.json#", "pointer": "/properties/amount" },
+    "instance": { "pointer": "/amount" },
+    "domain": "validation",
+    "keyword": "type",
+    "message": "instance type (string) does not match any allowed primitive type (allowed: [\"integer\",\"number\"])"
+  },
+  {
+    "level": "error",
+    "schema": { "loadingURI": "file:/schemas/refund-schema.json#", "pointer": "/properties/currency" },
+    "instance": { "pointer": "/currency" },
+    "domain": "validation",
+    "keyword": "enum",
+    "message": "instance value (\"usd\") not found in enum (possible values: [\"USD\",\"EUR\",\"GBP\"])"
+  },
+  {
+    "level": "error",
+    "schema": { "loadingURI": "file:/schemas/refund-schema.json#", "pointer": "" },
+    "instance": { "pointer": "" },
+    "domain": "validation",
+    "keyword": "required",
+    "message": "object has missing required properties ([\"reason\"])",
+    "required": ["amount", "currency", "orderId", "reason"],
+    "missing": ["reason"]
+  }
+]

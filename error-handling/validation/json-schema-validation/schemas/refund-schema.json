@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Refund request",
+  "description": "Issue a refund for one existing sales order.",
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "pattern": "^SO-[0-9]{5}$",
+      "description": "Sales order ID, for example SO-10482."
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 500,
+      "description": "Refund amount in the order's currency. A number, not text."
+    },
+    "currency": {
+      "type": "string",
+      "enum": ["USD", "EUR", "GBP"],
+      "description": "ISO currency code, upper case."
+    },
+    "reason": {
+      "type": "string",
+      "enum": ["damaged", "late", "wrong_item"],
+      "description": "Why the refund is being issued."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional free-text note for the service team."
+    }
+  },
+  "required": ["orderId", "amount", "currency", "reason"],
+  "additionalProperties": false
+}
