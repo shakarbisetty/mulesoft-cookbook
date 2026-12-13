@@ -1,0 +1,21 @@
+{
+  "ticketId": "INC-48213",
+  "subject": "Refund not received",
+  "customer": {
+    "name": "Maya Okafor",
+    "email": "maya.okafor@example.com",
+    "phone": "+1-202-555-0143",
+    "ssn": "123-45-6789",
+    "dob": "1988-04-17"
+  },
+  "payment": {
+    "creditCard": "4111-1111-1111-1234",
+    "amount": 129.99,
+    "currency": "USD"
+  },
+  "contacts": [
+    { "role": "billing", "email": "accounts@example.org" },
+    { "role": "shipping", "email": "maya.okafor@example.com" }
+  ],
+  "note": "Customer wrote from maya.okafor@example.com and said card 4111 1111 1111 1234 was charged twice. SSN on file 123-45-6789."
+}

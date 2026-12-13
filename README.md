@@ -67,7 +67,7 @@ Browse all 104 patterns: **[dataweave/](dataweave/)**
 | [Date/Time](dataweave/patterns/08-date-time/) | 4 | Beginner to Intermediate |
 | [Advanced Patterns](dataweave/patterns/09-advanced-patterns/) | 9 | Advanced |
 | [Real-World Mappings](dataweave/patterns/10-real-world-mappings/) | 6 | Intermediate to Advanced |
-| [Security & Encoding](dataweave/patterns/11-security-encoding/) | 7 | Intermediate to Advanced |
+| [Security & Encoding](dataweave/patterns/11-security-encoding/) | 9 | Intermediate to Advanced |
 | [API Response Patterns](dataweave/patterns/12-api-response-patterns/) | 5 | Intermediate to Advanced |
 | [Flat File / Fixed Width](dataweave/patterns/13-flat-file-fixed-width/) | 4 | Intermediate to Advanced |
 | [Lookup & Enrichment](dataweave/patterns/14-lookup-enrichment/) | 4 | Intermediate to Advanced |

@@ -74,7 +74,7 @@ No install. No dependencies. Just working DataWeave.
 | 08 | [Date/Time](#08--datetime) | 4 patterns | Beginner → Intermediate |
 | 09 | [Advanced Patterns](#09--advanced-patterns) | 9 patterns | Intermediate → Advanced |
 | 10 | [Real-World Mappings](#10--real-world-mappings) | 6 patterns | Intermediate → Advanced |
-| 11 | [Security & Encoding](#11--security--encoding) | 7 patterns | Intermediate → Advanced |
+| 11 | [Security & Encoding](#11--security--encoding) | 9 patterns | Intermediate → Advanced |
 | 12 | [API Response Patterns](#12--api-response-patterns) | 6 patterns | Intermediate → Advanced |
 | 13 | [Flat File / Fixed Width](#13--flat-file--fixed-width) | 4 patterns | Intermediate → Advanced |
 | 14 | [Lookup & Enrichment](#14--lookup--enrichment) | 4 patterns | Intermediate → Advanced |
@@ -209,6 +209,8 @@ No install. No dependencies. Just working DataWeave.
 | JWT Decode | [`jwt-decode.dwl`](patterns/11-security-encoding/jwt-decode.dwl) | Advanced |
 | URL Encoding | [`url-encoding.dwl`](patterns/11-security-encoding/url-encoding.dwl) | Intermediate |
 | Data Masking | [`data-masking.dwl`](patterns/11-security-encoding/data-masking.dwl) | Intermediate |
+| Mask For Model | [`mask-for-model.dwl`](patterns/11-security-encoding/mask-for-model.dwl) | Advanced |
+| Unmask Model Answer | [`unmask-model-answer.dwl`](patterns/11-security-encoding/unmask-model-answer.dwl) | Intermediate |
 | HMAC Signature | [`hmac-signature.dwl`](patterns/11-security-encoding/hmac-signature.dwl) | Advanced |
 | XML Signature Prep | [`xml-signature-prep.dwl`](patterns/11-security-encoding/xml-signature-prep.dwl) | Advanced |
 | AES Encrypt/Decrypt | [`crypto-encrypt-decrypt.dwl`](patterns/11-security-encoding/crypto-encrypt-decrypt.dwl) | Advanced |
