@@ -1,0 +1,51 @@
+[
+  {
+    "kind": "VALIDATION",
+    "detail": "2 fields failed validation. Fix them and send the request again.",
+    "path": "/api/refunds",
+    "correlationId": "c0a8-0001",
+    "timestamp": "2026-12-13T09:15:00Z",
+    "errors": [
+      { "field": "amount", "message": "must be a number between 0.01 and 500" },
+      { "field": "reason", "message": "is required" }
+    ]
+  },
+  {
+    "kind": "NOT_FOUND",
+    "detail": "Order ORD-1042 does not exist.",
+    "path": "/api/orders/ORD-1042",
+    "correlationId": "c0a8-0002",
+    "timestamp": "2026-12-13T09:15:01Z"
+  },
+  {
+    "kind": "RATE_LIMITED",
+    "detail": "Limit of 60 requests per minute reached.",
+    "path": "/api/refunds",
+    "correlationId": "c0a8-0003",
+    "timestamp": "2026-12-13T09:15:02Z",
+    "retryAfterSeconds": 30
+  },
+  {
+    "kind": "UPSTREAM_TIMEOUT",
+    "detail": "The payments system did not answer in time. The refund was not created.",
+    "path": "/api/refunds",
+    "correlationId": "c0a8-0004",
+    "timestamp": "2026-12-13T09:15:03Z"
+  },
+  {
+    "kind": "VALIDATION",
+    "detail": "Body is not valid JSON.",
+    "path": "/api/refunds",
+    "correlationId": "c0a8-0005",
+    "timestamp": "2026-12-13T09:15:04Z",
+    "retryAfterSeconds": 10
+  },
+  {
+    "kind": "NullPointerException",
+    "detail": "java.lang.NullPointerException at com.example.refund.RefundService.create(RefundService.java:88)",
+    "path": "/api/refunds",
+    "correlationId": "c0a8-0006",
+    "timestamp": "2026-12-13T09:15:05Z",
+    "errors": [ { "field": "internal", "message": "db password rejected" } ]
+  }
+]

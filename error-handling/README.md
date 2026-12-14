@@ -7,7 +7,7 @@
 | Category | Recipes | Description |
 |----------|---------|-------------|
 | [global/](global/) | 5 | Default handlers, continue vs propagate, shared libraries, type mapping |
-| [http-errors/](http-errors/) | 6 | Status code mapping, RFC 7807, SOAP-to-REST faults, GraphQL errors |
+| [http-errors/](http-errors/) | 6 | Status code mapping, RFC 9457 problem details, SOAP-to-REST faults, GraphQL errors |
 | [retry/](retry/) | 5 | Until-successful, exponential backoff, circuit breaker, reconnection |
 | [dead-letter-queues/](dead-letter-queues/) | 5 | Anypoint MQ DLQ, JMS DLQ, VM queue DLQ, reprocessing |
 | [async-errors/](async-errors/) | 5 | Async scope, scatter-gather, parallel for-each, batch step errors |

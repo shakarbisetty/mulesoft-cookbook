@@ -73,4 +73,4 @@ output application/json
 
 ### Related
 - [APIkit Validation Errors](../apikit-validation-errors/) — RAML/OAS validation
-- [RFC 7807 Problem Details](../rfc7807-problem-details/) — REST equivalent
+- [RFC 9457 Problem Details](../rfc7807-problem-details/) — REST equivalent

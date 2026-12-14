@@ -61,4 +61,4 @@ output application/json
 ### Related
 - [RAML/OAS Validation](../../validation/raml-oas-validation/) — deeper validation patterns
 - [JSON Schema Validation](../../validation/json-schema-validation/) — standalone schema validation
-- [RFC 7807 Problem Details](../rfc7807-problem-details/) — standardized error format
+- [RFC 9457 Problem Details](../rfc7807-problem-details/) — standardized error format

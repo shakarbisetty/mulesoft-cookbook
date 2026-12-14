@@ -57,5 +57,5 @@
 - `HTTP:TIMEOUT` is not the same as `HTTP:CONNECTIVITY` — handle both if you want 502/503 coverage
 
 ### Related
-- [RFC 7807 Problem Details](../rfc7807-problem-details/) — standardized error body format
+- [RFC 9457 Problem Details](../rfc7807-problem-details/) — standardized error body format
 - [Default Error Handler](../../global/default-error-handler/) — global handler reference
