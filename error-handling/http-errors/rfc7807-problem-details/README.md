@@ -55,7 +55,7 @@ dw run -i payload=sample-errors.json -f problem-details.dwl
 1. A catalog inside the script has one row per problem type: `type` slug, `title`, `status`, `code`, `retryable`. Adding a problem type is adding a row.
 2. `type`, `title`, `status`, `detail` and `instance` are the standard members. `type` is the primary identifier of the problem; `title` and `detail` are for people.
 3. `code`, `retryable`, `retryAfterSeconds`, `correlationId`, `timestamp` and `errors` are extension members. The RFC allows extensions and says clients must ignore the ones they do not recognise.
-4. `retryAfterSeconds` is only written when the problem type is retryable and the value is a number. A descriptor that asks for a retry delay on a validation error does not get one.
+4. `retryable` comes from the catalog. A descriptor can pass `safeToRepeat: false` to turn a retryable kind into a non-retryable one (a timeout on a POST with no idempotency key). It can never do the opposite. `retryAfterSeconds` is only written when the result is retryable and the value is a number. A descriptor that asks for a retry delay on a validation error does not get one.
 5. A `kind` that is not in the catalog becomes a 500 `INTERNAL_ERROR` with a fixed `detail`. Whatever was in the descriptor's `detail` and `errors` is dropped, so exception text does not reach the caller.
 
 ### Wiring it into a Mule flow
@@ -108,7 +108,7 @@ The HTTP listener then has to send the status and the media type in its error re
 - Some HTTP clients do not recognise `application/problem+json`. It is still JSON, so they can parse it as such.
 
 ### Related
-- [Status Code Mapper](../status-code-mapper/) — HTTP status routing
+- [Status Code Mapper](../status-code-mapper/) — which Mule error gets which status and `kind`; its output feeds this transform
 - [JSON Schema Validation](../../validation/json-schema-validation/) — turning a validation report into the `errors` list
 - [APIkit Validation Errors](../apikit-validation-errors/) — auto-validation error details
 - [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)

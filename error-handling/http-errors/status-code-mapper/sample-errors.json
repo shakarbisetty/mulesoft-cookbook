@@ -1,0 +1,16 @@
+[
+  { "errorType": "APIKIT:BAD_REQUEST", "method": "POST", "path": "/api/refunds", "detail": "Body is not valid JSON." },
+  { "errorType": "APP:VALIDATION", "method": "POST", "path": "/api/refunds", "detail": "amount must be a number between 0.01 and 500." },
+  { "errorType": "HTTP:BAD_REQUEST", "method": "POST", "path": "/api/refunds", "detail": "payments-api said: field 'ccy' is required" },
+  { "errorType": "HTTP:UNAUTHORIZED", "method": "GET", "path": "/api/orders/ORD-1042", "detail": "orders-api rejected the service token" },
+  { "errorType": "HTTP:NOT_FOUND", "method": "GET", "path": "/api/orders/ORD-9999" },
+  { "errorType": "HTTP:NOT_FOUND", "method": "GET", "path": "/api/orders/ORD-9999", "backend404IsMissingResource": true, "detail": "Order ORD-9999 does not exist." },
+  { "errorType": "HTTP:TOO_MANY_REQUESTS", "method": "GET", "path": "/api/orders/ORD-1042", "retryAfterSeconds": 20, "detail": "The orders system is busy. Try again shortly." },
+  { "errorType": "APP:RATE_LIMITED", "method": "GET", "path": "/api/orders/ORD-1042", "retryAfterSeconds": 30, "detail": "Limit of 60 requests per minute reached." },
+  { "errorType": "HTTP:TIMEOUT", "method": "GET", "path": "/api/orders/ORD-1042", "detail": "The orders system did not answer in time." },
+  { "errorType": "HTTP:TIMEOUT", "method": "POST", "path": "/api/refunds", "detail": "The payments system did not answer in time. The refund may or may not have been created." },
+  { "errorType": "HTTP:TIMEOUT", "method": "POST", "path": "/api/refunds", "idempotencyKey": "rf-7f3a", "detail": "The payments system did not answer in time. Repeating with the same key is safe." },
+  { "errorType": "HTTP:SERVICE_UNAVAILABLE", "method": "POST", "path": "/api/refunds", "detail": "The payments system is unavailable." },
+  { "errorType": "HTTP:INTERNAL_SERVER_ERROR", "method": "POST", "path": "/api/refunds", "detail": "The payments system failed." },
+  { "errorType": "MULE:EXPRESSION", "method": "POST", "path": "/api/refunds", "detail": "Cannot coerce Null to Number at line 14" }
+]

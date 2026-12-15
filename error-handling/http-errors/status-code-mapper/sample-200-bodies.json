@@ -1,0 +1,10 @@
+[
+  { "orderId": "ORD-1042", "status": "SHIPPED" },
+  { "success": false, "message": "Order is locked by another process" },
+  { "status": "error", "error": { "code": "E1007", "message": "Customer not found" } },
+  { "data": null, "errors": [ { "message": "Field 'sku' is required" } ] },
+  { "fault": { "faultcode": "Server", "faultstring": "Backend unavailable" } },
+  { "status": "ok", "error": null, "errors": [] },
+  { "error": false, "result": 12 },
+  "OK"
+]
