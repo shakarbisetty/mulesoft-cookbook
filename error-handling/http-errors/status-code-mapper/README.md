@@ -44,7 +44,9 @@ The mapping has two tables, because the same status code means different things 
 | `HTTP:CONNECTIVITY`, `HTTP:RETRY_EXHAUSTED` | 503 | if idempotent |
 | `HTTP:TIMEOUT`, `HTTP:GATEWAY_TIMEOUT` | 504 | if idempotent |
 
-Anything not in either table is 500, no retry.
+If you rename the `HTTP:` types with [error mapping](../../global/error-type-mapping/), `status-map.dwl` also knows the six `APP:` types they are renamed to. Each has the same status, retry advice and kind as the types it replaces.
+
+Anything not in these tables is 500, no retry.
 
 Three choices in there are worth knowing about:
 

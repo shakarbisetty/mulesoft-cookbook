@@ -1,0 +1,17 @@
+[
+  { "source": "HTTP:BAD_REQUEST",            "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:UNAUTHORIZED",           "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:FORBIDDEN",              "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:METHOD_NOT_ALLOWED",     "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:NOT_ACCEPTABLE",         "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:UNSUPPORTED_MEDIA_TYPE", "target": "APP:BACKEND_REJECTED" },
+  { "source": "HTTP:PARSING",                "target": "APP:UPSTREAM_BAD_RESPONSE" },
+  { "source": "HTTP:INTERNAL_SERVER_ERROR",  "target": "APP:UPSTREAM_ERROR" },
+  { "source": "HTTP:BAD_GATEWAY",            "target": "APP:UPSTREAM_ERROR" },
+  { "source": "HTTP:TOO_MANY_REQUESTS",      "target": "APP:UPSTREAM_BUSY" },
+  { "source": "HTTP:SERVICE_UNAVAILABLE",    "target": "APP:UPSTREAM_BUSY" },
+  { "source": "HTTP:CONNECTIVITY",           "target": "APP:UPSTREAM_UNAVAILABLE" },
+  { "source": "HTTP:RETRY_EXHAUSTED",        "target": "APP:UPSTREAM_UNAVAILABLE" },
+  { "source": "HTTP:TIMEOUT",                "target": "APP:UPSTREAM_TIMEOUT" },
+  { "source": "HTTP:GATEWAY_TIMEOUT",        "target": "APP:UPSTREAM_TIMEOUT" }
+]

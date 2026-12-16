@@ -57,6 +57,19 @@ var backendSide = {
     "HTTP:GATEWAY_TIMEOUT":        { status: 504, retry: "if-idempotent", kind: "UPSTREAM_TIMEOUT" }
 }
 
+// --- backend errors after error-mapping has renamed them ---------------------
+// ../../global/error-type-mapping renames the HTTP: types to these APP: types
+// on the HTTP Request operation. Each row has the same status, retry and kind
+// as the HTTP: types it replaces, so renaming changes nothing for the caller.
+var mappedBackend = {
+    "APP:BACKEND_REJECTED":       { status: 500, retry: "no",            kind: "INTERNAL" },
+    "APP:UPSTREAM_BAD_RESPONSE":  { status: 502, retry: "no",            kind: "UPSTREAM_ERROR" },
+    "APP:UPSTREAM_ERROR":         { status: 502, retry: "if-idempotent", kind: "UPSTREAM_ERROR" },
+    "APP:UPSTREAM_BUSY":          { status: 503, retry: "yes",           kind: "UPSTREAM_UNAVAILABLE" },
+    "APP:UPSTREAM_UNAVAILABLE":   { status: 503, retry: "if-idempotent", kind: "UPSTREAM_UNAVAILABLE" },
+    "APP:UPSTREAM_TIMEOUT":       { status: 504, retry: "if-idempotent", kind: "UPSTREAM_TIMEOUT" }
+}
+
 var fallback = { status: 500, retry: "no", kind: "INTERNAL" }
 
 // RFC 9110 section 9.2.2: PUT, DELETE and the safe methods are idempotent.
@@ -69,7 +82,8 @@ fun mapOne(e: Object): Object = do {
     var t = (e.errorType default "") as String
     var fromCaller = callerSide[t]
     var fromBackend = backendSide[t]
-    var base = fromCaller default (fromBackend default fallback)
+    var fromMapped = mappedBackend[t]
+    var base = fromCaller default (fromMapped default (fromBackend default fallback))
     // The one backend 4xx that often IS about the caller: the record it asked for is not there.
     var row = if (t == "HTTP:NOT_FOUND" and (e.backend404IsMissingResource default false))
                   { status: 404, retry: "fix-first", kind: "NOT_FOUND" }
@@ -81,7 +95,7 @@ fun mapOne(e: Object): Object = do {
         status: row.status,
         side: if (row.kind == "NOT_FOUND" and fromBackend != null) "caller"
               else if (fromCaller != null) "caller"
-              else if (fromBackend != null) "backend"
+              else if (fromBackend != null or fromMapped != null) "backend"
               else "unknown",
         retry: row.retry,
         kind: row.kind,
