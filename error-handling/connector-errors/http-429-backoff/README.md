@@ -45,6 +45,7 @@
 - `Thread.sleep()` blocks a thread; for high concurrency, consider queueing instead
 - Some APIs return 429 without `Retry-After` — always have a default wait time
 - Rate limits may be per-client, per-IP, or global — check the API documentation
+- `vars.attempt` in the log line always shows 1. Until Successful starts each retry with the variables from before the scope, so a counter set inside it doesn't carry over (see [Exponential Backoff](../../retry/exponential-backoff-jitter/))
 
 ### Related
 - [Exponential Backoff](../../retry/exponential-backoff-jitter/) — general backoff strategy

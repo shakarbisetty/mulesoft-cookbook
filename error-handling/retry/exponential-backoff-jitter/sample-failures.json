@@ -1,0 +1,106 @@
+[
+ {
+  "name": "timeout on GET, first failure",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 1,
+  "elapsedMs": 2100,
+  "random": 0.62
+ },
+ {
+  "name": "timeout on GET, third failure",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 3,
+  "elapsedMs": 9400,
+  "random": 0.81
+ },
+ {
+  "name": "timeout on GET, fourth failure",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 4,
+  "elapsedMs": 12000,
+  "random": 0.1
+ },
+ {
+  "name": "timeout on POST, no key",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": false,
+  "attempt": 1,
+  "elapsedMs": 2000,
+  "random": 0.5
+ },
+ {
+  "name": "timeout on POST, with key",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 1,
+  "elapsedMs": 2000,
+  "random": 0.5
+ },
+ {
+  "name": "backend busy, Retry-After 3",
+  "errorType": "HTTP:SERVICE_UNAVAILABLE",
+  "retry": "yes",
+  "safeToRepeat": true,
+  "retryAfterSeconds": 3,
+  "attempt": 1,
+  "elapsedMs": 300,
+  "random": 0.9
+ },
+ {
+  "name": "backend busy, Retry-After 30",
+  "errorType": "HTTP:TOO_MANY_REQUESTS",
+  "retry": "yes",
+  "safeToRepeat": true,
+  "retryAfterSeconds": 30,
+  "attempt": 1,
+  "elapsedMs": 300,
+  "random": 0.9
+ },
+ {
+  "name": "connection refused, second failure",
+  "errorType": "HTTP:CONNECTIVITY",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 2,
+  "elapsedMs": 1500,
+  "random": 0.95
+ },
+ {
+  "name": "backend says bad request",
+  "errorType": "HTTP:BAD_REQUEST",
+  "retry": "no",
+  "safeToRepeat": false,
+  "attempt": 1,
+  "elapsedMs": 200,
+  "random": 0.5
+ },
+ {
+  "name": "our validation failed",
+  "errorType": "APP:VALIDATION",
+  "retry": "fix-first",
+  "safeToRepeat": false,
+  "attempt": 1,
+  "elapsedMs": 20,
+  "random": 0.5
+ },
+ {
+  "name": "timeout, tight budget",
+  "errorType": "HTTP:TIMEOUT",
+  "retry": "if-idempotent",
+  "safeToRepeat": true,
+  "attempt": 2,
+  "elapsedMs": 4500,
+  "random": 0.99,
+  "policy": {
+   "budgetMs": 5000
+  }
+ }
+]
