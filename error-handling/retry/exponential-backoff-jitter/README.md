@@ -130,6 +130,7 @@ If an agent retries a tool call 3 times and the API behind the tool retries its 
 
 ### Related
 - [Status Code Mapper](../../http-errors/status-code-mapper/) — the `retry` and `safeToRepeat` this recipe reads
+- [Idempotency Key](../idempotency-key/) — what makes a repeated POST safe on the server side
 - [HTTP 429 Backoff](../../connector-errors/http-429-backoff/) — waiting for `Retry-After`
 - [Until Successful Basic](../until-successful-basic/) — fixed-interval retry
 - [Circuit Breaker](../circuit-breaker-object-store/) — stop calling a backend that keeps failing

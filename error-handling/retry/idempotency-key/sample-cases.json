@@ -1,0 +1,240 @@
+[
+ {
+  "name": "first call",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": null,
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "retry after the first finished",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "retry, body keys in another order",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "currency": "EUR",
+    "amount": 40.0,
+    "orderId": "ORD-1042"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "retry while the first is running",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "in-progress",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": null,
+   "body": null
+  },
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "same key, amount changed",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 400.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "same key, different path",
+  "request": {
+   "method": "POST",
+   "path": "/api/credits",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "no key sent",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": null,
+  "now": "2026-12-17T10:00:30Z"
+ },
+ {
+  "name": "no key, key not required",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": null,
+  "now": "2026-12-17T10:00:30Z",
+  "policy": {
+   "keyRequired": false
+  }
+ },
+ {
+  "name": "retry 23 hours later",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-18T09:00:00Z"
+ },
+ {
+  "name": "retry 25 hours later",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-18T11:00:00Z"
+ },
+ {
+  "name": "retry 10 minutes later, 5-minute lifetime",
+  "request": {
+   "method": "POST",
+   "path": "/api/refunds",
+   "idempotencyKey": "rf-7c1e",
+   "body": {
+    "orderId": "ORD-1042",
+    "amount": 40.0,
+    "currency": "EUR"
+   }
+  },
+  "stored": {
+   "fingerprint": "a7c246a5c4b661e2a62c47b9c63b2d210cbca6040ca1ac48f13ee9b3aa1211f7",
+   "state": "done",
+   "storedAt": "2026-12-17T10:00:00Z",
+   "status": 201,
+   "body": {
+    "refundId": "RF-9001",
+    "status": "CREATED"
+   }
+  },
+  "now": "2026-12-17T10:10:00Z",
+  "policy": {
+   "ttlSeconds": 300
+  }
+ }
+]

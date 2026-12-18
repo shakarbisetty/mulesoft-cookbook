@@ -1,0 +1,9 @@
+{
+  "backendTakes": 4,
+  "calls": [
+    { "t": 0,   "note": "first call (caller gives up after 2 s)" },
+    { "t": 2.5, "note": "retry, first call still running" },
+    { "t": 6,   "note": "retry, first call has finished" },
+    { "t": 900, "note": "retry 15 minutes later (session resumed)" }
+  ]
+}

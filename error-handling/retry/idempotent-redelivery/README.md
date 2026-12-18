@@ -1,6 +1,8 @@
 ## Idempotent Retry with Redelivery Policy
 > Configure redelivery policy on a listener to automatically retry failed messages before routing to error handler.
 
+**Read this first.** A redelivery policy counts failed deliveries of a message and stops after a limit. It does not make the flow idempotent. In the example below, if the insert succeeds and the acknowledgement then fails, the message comes back and the insert runs a second time. To make the write itself safe to repeat, see [Idempotency Key](../idempotency-key/), or give the table a unique key on `id`.
+
 ### When to Use
 - Message-driven flows (Anypoint MQ, JMS, VM) that should retry on transient failures
 - You want the runtime to manage retry count without custom logic
@@ -42,11 +44,12 @@
 
 ### Gotchas
 - `useSecureHash="true"` identifies messages by content hash — if two different messages have the same hash, they share a counter
-- The redelivery counter is per-instance; if you have multiple workers, each counts independently
+- The default object store for the counter is not persistent (Mule 4.13 docs: entries live 300 seconds). Whether workers share a counter depends on the object store you configure
 - Always ACK the message in the exhausted handler, or it will be redelivered indefinitely
 - Redelivery policy works on the source (listener), not on individual components
 
 ### Related
+- [Idempotency Key](../idempotency-key/) — make the write safe to repeat
 - [Anypoint MQ DLQ](../../dead-letter-queues/anypoint-mq-dlq/) — platform-managed DLQ
 - [Until Successful Basic](../until-successful-basic/) — in-flow retry
 - [DLQ Reprocessing](../../dead-letter-queues/dlq-reprocessing/) — replaying failed messages
