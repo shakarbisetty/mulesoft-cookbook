@@ -82,7 +82,7 @@ This part has **not been run**. The DataWeave was run; the flow below is a sketc
 
     <!-- 1. what do we already hold for this key? -->
     <os:retrieve key="#[vars.idemKey default 'none']" objectStore="Idempotency_Store" target="stored">
-        <os:default-value>#[null]</os:default-value>
+        <os:default-value>#[{ state: "none" }]</os:default-value>
     </os:retrieve>
 
     <!-- 2. decide -->
@@ -116,7 +116,7 @@ This part has **not been run**. The DataWeave was run; the flow below is a sketc
 </flow>
 ```
 
-Step 2 needs the descriptor built first (`request`, `stored: vars.stored`, `now: now()`); that small transform is left out. Map `OS:KEY_ALREADY_EXISTS` from step 3 to 409. The `otherwise` branch should return the decision's own status (400, 409 or 422); a single `APP:CONFLICT` is a simplification.
+Step 2 needs the descriptor built first (`request`, `stored`, `now: now()`); that small transform is left out. Pass `stored: null` when `vars.stored.state` is `"none"`. The default value can't be null itself: the connector reference says Retrieve throws `OS:KEY_NOT_FOUND` when the key is missing and the default resolves to null. Map `OS:KEY_ALREADY_EXISTS` from step 3 to 409. The `otherwise` branch should return the decision's own status (400, 409 or 422); a single `APP:CONFLICT` is a simplification.
 
 ### Gotchas
 - **If the write fails, remove the key** (or store the failure), or the caller's retry gets 409 until the entry expires.

@@ -46,6 +46,8 @@ The mapping has two tables, because the same status code means different things 
 
 If you rename the `HTTP:` types with [error mapping](../../global/error-type-mapping/), `status-map.dwl` also knows the six `APP:` types they are renamed to. Each has the same status, retry advice and kind as the types it replaces.
 
+`APP:CIRCUIT_OPEN`, raised by the [circuit breaker](../../retry/circuit-breaker-object-store/) when it refuses a call, is 503 with retry `yes`. The backend was not called, so it is safe to repeat for any method.
+
 Anything not in these tables is 500, no retry.
 
 Three choices in there are worth knowing about:

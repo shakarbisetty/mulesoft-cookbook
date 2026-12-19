@@ -67,7 +67,10 @@ var mappedBackend = {
     "APP:UPSTREAM_ERROR":         { status: 502, retry: "if-idempotent", kind: "UPSTREAM_ERROR" },
     "APP:UPSTREAM_BUSY":          { status: 503, retry: "yes",           kind: "UPSTREAM_UNAVAILABLE" },
     "APP:UPSTREAM_UNAVAILABLE":   { status: 503, retry: "if-idempotent", kind: "UPSTREAM_UNAVAILABLE" },
-    "APP:UPSTREAM_TIMEOUT":       { status: 504, retry: "if-idempotent", kind: "UPSTREAM_TIMEOUT" }
+    "APP:UPSTREAM_TIMEOUT":       { status: 504, retry: "if-idempotent", kind: "UPSTREAM_TIMEOUT" },
+    // Raised by ../../retry/circuit-breaker-object-store when the circuit is
+    // open. The backend was not called, so repeating is safe for any method.
+    "APP:CIRCUIT_OPEN":           { status: 503, retry: "yes",           kind: "UPSTREAM_UNAVAILABLE" }
 }
 
 var fallback = { status: 500, retry: "no", kind: "INTERNAL" }

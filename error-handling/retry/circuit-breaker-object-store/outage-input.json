@@ -1,0 +1,12 @@
+{
+  "everySeconds": 0.5,
+  "untilSeconds": 300,
+  "threshold": 5,
+  "cooldownSeconds": 60,
+  "probeTimeoutSeconds": 10,
+  "scenarios": [
+    { "name": "backend hangs: every call times out after 10 s", "downFrom": 20, "downUntil": 200, "failTakes": 10, "okTakes": 0.2, "errorType": "HTTP:TIMEOUT" },
+    { "name": "backend refuses connections at once",            "downFrom": 20, "downUntil": 200, "failTakes": 0.1, "okTakes": 0.2, "errorType": "HTTP:CONNECTIVITY" },
+    { "name": "backend answers 503 at once",                    "downFrom": 20, "downUntil": 200, "failTakes": 0.1, "okTakes": 0.2, "errorType": "HTTP:SERVICE_UNAVAILABLE" }
+  ]
+}

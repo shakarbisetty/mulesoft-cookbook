@@ -126,7 +126,7 @@ If an agent retries a tool call 3 times and the API behind the tool retries its 
 - `Thread.sleep()` blocks a thread for the whole wait. Keep the budget short, or move long waits to a queue.
 - `Retry-After` can be a number of seconds or an HTTP date. `backoff-plan.dwl` only reads seconds.
 - `millisBetweenRetries` on `until-successful` defaults to 60000 ms. If you keep `until-successful` for simple fixed-interval retries, set it on purpose.
-- Jitter spreads retries out. It doesn't reduce how many there are. A backend that stays down still gets every retry, which is what a circuit breaker is for.
+- Jitter spreads retries out. It doesn't reduce how many there are. A backend that stays down still gets every retry, which is what a [circuit breaker](../circuit-breaker-object-store/) is for.
 
 ### Related
 - [Status Code Mapper](../../http-errors/status-code-mapper/) — the `retry` and `safeToRepeat` this recipe reads

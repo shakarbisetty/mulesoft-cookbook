@@ -1,0 +1,20 @@
+[
+  { "name": "nothing stored yet",                    "state": null, "now": 1000, "event": "request" },
+  { "name": "first timeout",                         "state": null, "now": 1010, "event": "failure", "errorType": "HTTP:TIMEOUT" },
+  { "name": "fourth timeout",                        "state": { "status": "closed", "failures": 3, "lastFailureAt": 1030 }, "now": 1040, "event": "failure", "errorType": "HTTP:TIMEOUT" },
+  { "name": "fifth timeout",                         "state": { "status": "closed", "failures": 4, "lastFailureAt": 1040 }, "now": 1050, "event": "failure", "errorType": "HTTP:TIMEOUT" },
+  { "name": "fifth failure is a 503",                "state": { "status": "closed", "failures": 4, "lastFailureAt": 1040 }, "now": 1050, "event": "failure", "errorType": "HTTP:SERVICE_UNAVAILABLE" },
+  { "name": "a 404 from the backend",                "state": { "status": "closed", "failures": 4, "lastFailureAt": 1040 }, "now": 1050, "event": "failure", "errorType": "HTTP:NOT_FOUND" },
+  { "name": "a 429 from the backend",                "state": { "status": "closed", "failures": 4, "lastFailureAt": 1040 }, "now": 1050, "event": "failure", "errorType": "HTTP:TOO_MANY_REQUESTS" },
+  { "name": "fifth timeout, 2 minutes after the fourth", "state": { "status": "closed", "failures": 4, "lastFailureAt": 1040 }, "now": 1160, "event": "failure", "errorType": "HTTP:TIMEOUT" },
+  { "name": "success after 3 failures",              "state": { "status": "closed", "failures": 3, "lastFailureAt": 1030 }, "now": 1035, "event": "success" },
+  { "name": "request, open for 1 s",                 "state": { "status": "open", "failures": 5, "openedAt": 1050 }, "now": 1051, "event": "request" },
+  { "name": "request, open for 29.5 s",              "state": { "status": "open", "failures": 5, "openedAt": 1050 }, "now": 1079.5, "event": "request" },
+  { "name": "request, open for 30 s",                "state": { "status": "open", "failures": 5, "openedAt": 1050 }, "now": 1080, "event": "request" },
+  { "name": "second request while the probe is out", "state": { "status": "half-open", "failures": 5, "openedAt": 1050, "probeStartedAt": 1080 }, "now": 1082, "event": "request" },
+  { "name": "probe never answered, 10 s later",      "state": { "status": "half-open", "failures": 5, "openedAt": 1050, "probeStartedAt": 1080 }, "now": 1090, "event": "request" },
+  { "name": "probe succeeds",                        "state": { "status": "half-open", "failures": 5, "openedAt": 1050, "probeStartedAt": 1080 }, "now": 1081, "event": "success", "probe": true },
+  { "name": "probe times out",                       "state": { "status": "half-open", "failures": 5, "openedAt": 1050, "probeStartedAt": 1080 }, "now": 1090, "event": "failure", "probe": true, "errorType": "HTTP:TIMEOUT" },
+  { "name": "late timeout from before the trip",     "state": { "status": "open", "failures": 5, "openedAt": 1050 }, "now": 1055, "event": "failure", "errorType": "HTTP:TIMEOUT" },
+  { "name": "late success from before the trip",     "state": { "status": "open", "failures": 5, "openedAt": 1050 }, "now": 1055, "event": "success" }
+]
