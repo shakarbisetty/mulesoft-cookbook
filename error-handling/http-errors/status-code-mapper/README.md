@@ -12,7 +12,7 @@
 | [`status-map.dwl`](status-map.dwl) | Error type in, status + retry guidance out |
 | [`sample-errors.json`](sample-errors.json) | Fourteen error descriptors to run it against |
 | [`error-in-200.dwl`](error-in-200.dwl) | Checks a 200 response body for a failure hidden inside it |
-| [`sample-200-bodies.json`](sample-200-bodies.json) | Eight bodies used to test it (the script takes one body at a time) |
+| [`sample-200-bodies.json`](sample-200-bodies.json) | Nine bodies used to test it (the script takes one body at a time) |
 
 ### The two sides
 
@@ -81,7 +81,7 @@ Each descriptor comes back with `status`, `side`, `retry`, `kind` and `safeToRep
 
 ### Never 200 with an error inside
 
-The HTTP Request operation raises an error for a failure status. A backend that answers 200 with `{"success": false}` raises nothing, and the flow carries on. `error-in-200.dwl` checks one response body for the common signals (`success: false`, `status: "error"`, an `error` member, a non-empty `errors` list, a `fault`) and returns `{ ok: false, why }` when it finds one. Raise your own error from that, so it goes through the same mapping as everything else.
+The HTTP Request operation raises an error for a failure status. A backend that answers 200 with `{"success": false}` raises nothing, and the flow carries on. `error-in-200.dwl` checks one response body for the common signals (`success: false`, `status: "error"` or `"partial"`, an `error` member, a non-empty `errors` list, a `fault`) and returns `{ ok: false, why }` when it finds one. Raise your own error from that, so it goes through the same mapping as everything else.
 
 The signals are a starting list. Every backend has its own.
 

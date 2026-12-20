@@ -1,0 +1,9 @@
+{
+  "total": 500,
+  "attemptsAllowed": 3,
+  "problems": [
+    { "index": 41,  "fails": "always", "kind": "VALIDATION" },
+    { "index": 207, "fails": "always", "kind": "VALIDATION" },
+    { "index": 388, "fails": "first",  "kind": "UPSTREAM_TIMEOUT" }
+  ]
+}

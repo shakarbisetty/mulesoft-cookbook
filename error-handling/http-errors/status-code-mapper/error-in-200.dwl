@@ -21,7 +21,7 @@ var signal =
     if (!isObj) null
     else if (b.success == false) "success is false"
     else if (b.ok == false) "ok is false"
-    else if (b.status is String and (["error", "failed", "failure"] contains lower(b.status as String))) "status says " ++ (b.status as String)
+    else if (b.status is String and (["error", "failed", "failure", "partial"] contains lower(b.status as String))) "status says " ++ (b.status as String)
     else if (b.error != null and b.error != false) "error member present"
     else if (b.errors is Array and !isEmpty(b.errors)) "errors list is not empty"
     else if (b.fault != null) "fault member present"

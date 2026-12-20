@@ -1,0 +1,49 @@
+[
+  {
+    "name": "8 customers, 4 did not go through",
+    "records": [{"id": "C-1001"}, {"id": "C-1002"}, {"id": "C-1003"}, {"id": "C-1004"}, {"id": "C-1005"}, {"id": "C-1006"}, {"id": "C-1007"}, {"id": "C-1008"}],
+    "failures": [
+      {"errorType": "APP:VALIDATION", "status": 422, "side": "caller", "retry": "fix-first", "kind": "VALIDATION", "safeToRepeat": false, "detail": "email is not a valid address", "path": "/records/2"},
+      {"errorType": "HTTP:TIMEOUT", "status": 504, "side": "backend", "retry": "if-idempotent", "kind": "UPSTREAM_TIMEOUT", "safeToRepeat": true, "path": "/records/4"},
+      {"errorType": "HTTP:TIMEOUT", "status": 504, "side": "backend", "retry": "if-idempotent", "kind": "UPSTREAM_TIMEOUT", "safeToRepeat": false, "path": "/records/5"},
+      {"errorType": "HTTP:SERVICE_UNAVAILABLE", "status": 503, "side": "backend", "retry": "yes", "kind": "UPSTREAM_UNAVAILABLE", "safeToRepeat": true, "retryAfterSeconds": 5, "detail": "pool exhausted on crm-db-02", "path": "/records/7"}
+    ]
+  },
+  {
+    "name": "everything went through",
+    "records": [{"id": "C-2001"}, {"id": "C-2002"}, {"id": "C-2003"}],
+    "failures": []
+  },
+  {
+    "name": "every record is invalid",
+    "records": [{"id": "C-3001"}, {"id": "C-3002"}],
+    "failures": [
+      {"errorType": "APP:VALIDATION", "status": 422, "side": "caller", "retry": "fix-first", "kind": "VALIDATION", "safeToRepeat": false, "detail": "email is missing", "path": "/records/0"},
+      {"errorType": "APP:VALIDATION", "status": 422, "side": "caller", "retry": "fix-first", "kind": "VALIDATION", "safeToRepeat": false, "detail": "country code XX is not known", "path": "/records/1"}
+    ]
+  },
+  {
+    "name": "circuit open for every record",
+    "records": [{"id": "C-4001"}, {"id": "C-4002"}, {"id": "C-4003"}],
+    "failures": [
+      {"errorType": "APP:CIRCUIT_OPEN", "status": 503, "side": "backend", "retry": "yes", "kind": "UPSTREAM_UNAVAILABLE", "safeToRepeat": true, "retryAfterSeconds": 29, "path": "/records/0"},
+      {"errorType": "APP:CIRCUIT_OPEN", "status": 503, "side": "backend", "retry": "yes", "kind": "UPSTREAM_UNAVAILABLE", "safeToRepeat": true, "retryAfterSeconds": 29, "path": "/records/1"},
+      {"errorType": "APP:CIRCUIT_OPEN", "status": 503, "side": "backend", "retry": "yes", "kind": "UPSTREAM_UNAVAILABLE", "safeToRepeat": true, "retryAfterSeconds": 29, "path": "/records/2"}
+    ]
+  },
+  {
+    "name": "nothing went through, for different reasons",
+    "records": [{"id": "C-5001"}, {"id": "C-5002"}],
+    "failures": [
+      {"errorType": "APP:VALIDATION", "status": 422, "side": "caller", "retry": "fix-first", "kind": "VALIDATION", "safeToRepeat": false, "detail": "email is missing", "path": "/records/0"},
+      {"errorType": "HTTP:BAD_REQUEST", "status": 500, "side": "backend", "retry": "no", "kind": "INTERNAL", "safeToRepeat": false, "detail": "column CUST_SEGMENT cannot be null", "path": "/records/1"}
+    ]
+  },
+  {
+    "name": "records with no id",
+    "records": [{"email": "a@example.com"}, {"email": "not-an-address"}],
+    "failures": [
+      {"errorType": "APP:VALIDATION", "status": 422, "side": "caller", "retry": "fix-first", "kind": "VALIDATION", "safeToRepeat": false, "detail": "email is not a valid address", "path": "/records/1"}
+    ]
+  }
+]

@@ -6,5 +6,6 @@
   { "fault": { "faultcode": "Server", "faultstring": "Backend unavailable" } },
   { "status": "ok", "error": null, "errors": [] },
   { "error": false, "result": 12 },
-  "OK"
+  "OK",
+  { "status": "partial", "summary": { "total": 8, "succeeded": 4, "failed": 4 } }
 ]
