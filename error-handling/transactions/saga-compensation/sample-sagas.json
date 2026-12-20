@@ -1,0 +1,91 @@
+[
+  {
+    "name": "all three steps succeed",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "shipment refused, nothing undone yet",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "failed"}
+    ]
+  },
+  {
+    "name": "shipment refused, both undone",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "failed"},
+      {"step": "charge-payment", "phase": "undo", "outcome": "ok"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "payment timed out, only inventory released",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "unknown"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "shipment refused, refund failed",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "failed"},
+      {"step": "charge-payment", "phase": "undo", "outcome": "failed"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "email sent, then shipment refused",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "send-confirmation-email", "undo": null}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "send-confirmation-email", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "failed"},
+      {"step": "charge-payment", "phase": "undo", "outcome": "ok"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "first step refused",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "failed"}
+    ]
+  },
+  {
+    "name": "shipment refused, inventory released twice",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "failed"},
+      {"step": "charge-payment", "phase": "undo", "outcome": "ok"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"},
+      {"step": "reserve-inventory", "phase": "undo", "outcome": "ok"}
+    ]
+  },
+  {
+    "name": "shipment timed out",
+    "steps": [{"name": "reserve-inventory", "undo": "release-inventory"}, {"name": "charge-payment", "undo": "refund-payment"}, {"name": "create-shipment", "undo": "cancel-shipment"}],
+    "log": [
+      {"step": "reserve-inventory", "phase": "do", "outcome": "ok"},
+      {"step": "charge-payment", "phase": "do", "outcome": "ok"},
+      {"step": "create-shipment", "phase": "do", "outcome": "unknown"}
+    ]
+  }
+]
