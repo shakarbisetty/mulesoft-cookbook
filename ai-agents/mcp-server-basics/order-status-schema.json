@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "pattern": "^ORD-[0-9]{4,10}$",
+      "description": "The order id exactly as the customer gave it, for example ORD-7741"
+    }
+  },
+  "required": ["orderId"],
+  "additionalProperties": false
+}

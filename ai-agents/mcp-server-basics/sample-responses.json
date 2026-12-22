@@ -1,0 +1,13 @@
+[
+  { "case": "the order exists", "orderId": "ORD-7741", "status": 200, "headers": {},
+    "body": { "orderId": "ORD-7741", "status": "in transit", "estimatedDelivery": "2026-12-23", "lastUpdated": "2026-12-21T08:14:00Z",
+              "customerEmail": "pat@example.com", "warehouseBin": "B-17-04", "internalMargin": 0.31,
+              "lines": [ { "sku": "HP-200", "qty": 1 }, { "sku": "CB-010", "qty": 2 } ] } },
+  { "case": "no such order", "orderId": "ORD-0000", "status": 404, "headers": {}, "body": { "error": "not found" } },
+  { "case": "order system down, with Retry-After", "orderId": "ORD-7741", "status": 503, "headers": { "Retry-After": "30" }, "body": {} },
+  { "case": "order system down, no Retry-After", "orderId": "ORD-7741", "status": 503, "headers": {}, "body": {} },
+  { "case": "rate limited", "orderId": "ORD-7741", "status": 429, "headers": { "Retry-After": "12" }, "body": {} },
+  { "case": "not allowed", "orderId": "ORD-9002", "status": 403, "headers": {}, "body": {} },
+  { "case": "200 with an error body", "orderId": "ORD-7741", "status": 200, "headers": {}, "body": { "status": "error", "message": "timeout reading order store" } },
+  { "case": "server error", "orderId": "ORD-7741", "status": 500, "headers": {}, "body": {} }
+]

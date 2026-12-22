@@ -1,0 +1,8 @@
+[
+  { "case": "a valid id",                 "arguments": { "orderId": "ORD-7741" },                    "expect": "accepted" },
+  { "case": "no arguments",               "arguments": {},                                           "expect": "refused" },
+  { "case": "id without the prefix",      "arguments": { "orderId": "7741" },                        "expect": "refused" },
+  { "case": "id as a number",             "arguments": { "orderId": 7741 },                          "expect": "refused" },
+  { "case": "an extra argument",          "arguments": { "orderId": "ORD-7741", "customer": "C-9" }, "expect": "refused" },
+  { "case": "wrong argument name",        "arguments": { "order_id": "ORD-7741" },                   "expect": "refused" }
+]

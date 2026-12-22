@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sketch. It has NOT been run on a Mule runtime. Element names follow the
+     MCP Connector 1.7 reference and examples pages (read 21 Dec 2026). -->
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core">
+
+    <!-- The listener the MCP server sits on. -->
+    <http:listener-config name="mcp-http-listener">
+        <http:listener-connection host="0.0.0.0" port="${http.port}" />
+    </http:listener-config>
+
+    <!-- The MCP server: one endpoint, Streamable HTTP. -->
+    <mcp:server-config name="orders-mcp-server" serverName="Orders MCP Server" serverVersion="1.0.0">
+        <mcp:streamable-http-server-connection listenerConfig="mcp-http-listener" mcpEndpointPath="/mcp" />
+    </mcp:server-config>
+
+    <!-- The Process API you already have. -->
+    <http:request-config name="Orders_Process_API">
+        <http:request-connection host="${orders.api.host}" port="${orders.api.port}" protocol="HTTPS" />
+    </http:request-config>
+
+    <!-- One tool = one flow with a name, a description and a schema. -->
+    <flow name="get-order-status-tool">
+        <mcp:tool-listener config-ref="orders-mcp-server" name="get-order-status">
+            <mcp:description>Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.</mcp:description>
+            <mcp:parameters-schema><![CDATA[{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "orderId": {
+      "type": "string",
+      "pattern": "^ORD-[0-9]{4,10}$",
+      "description": "The order id exactly as the customer gave it, for example ORD-7741"
+    }
+  },
+  "required": ["orderId"],
+  "additionalProperties": false
+}]]></mcp:parameters-schema>
+            <mcp:responses>
+                <mcp:text-tool-response-content text="#[payload.text]" />
+            </mcp:responses>
+            <mcp:on-error-responses>
+                <mcp:text-tool-response-content text="#[error.description]" />
+            </mcp:on-error-responses>
+        </mcp:tool-listener>
+
+        <!-- The arguments arrive as the payload. Keep the one we need. -->
+        <set-variable variableName="orderId" value="#[payload.orderId]" />
+
+        <!-- Call the existing API. Let every status through: the next step decides. -->
+        <http:request method="GET" config-ref="Orders_Process_API" path="/orders/{orderId}">
+            <http:uri-params>#[{ orderId: vars.orderId }]</http:uri-params>
+            <http:response-validator>
+                <http:success-status-code-validator values="100..599" />
+            </http:response-validator>
+        </http:request>
+
+        <!-- Shape the answer for a model: tool-result.dwl. -->
+        <set-payload value="#[{ orderId: vars.orderId, status: attributes.statusCode, headers: attributes.headers, body: payload }]" />
+        <ee:transform>
+            <ee:message>
+                <ee:set-payload resource="tool-result.dwl" />
+            </ee:message>
+        </ee:transform>
+
+        <!-- A failure leaves through the error path, so the client gets it as a tool error. -->
+        <choice>
+            <when expression="#[payload.isError]">
+                <raise-error type="APP:TOOL_FAILED" description="#[payload.text]" />
+            </when>
+        </choice>
+    </flow>
+</mule>
