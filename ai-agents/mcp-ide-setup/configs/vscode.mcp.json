@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "orders": {
+      "type": "http",
+      "url": "http://localhost:8081/mcp",
+      "tools": ["*"]
+    },
+    "mulesoft": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "mulesoft-mcp-server", "start"],
+      "env": {
+        "ANYPOINT_CLIENT_ID": "${ANYPOINT_CLIENT_ID}",
+        "ANYPOINT_CLIENT_SECRET": "${ANYPOINT_CLIENT_SECRET}",
+        "ANYPOINT_REGION": "PROD_US"
+      },
+      "tools": ["*"]
+    }
+  }
+}

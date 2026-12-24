@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "anypoint-client-id", "description": "Anypoint connected app client id" },
+    { "type": "promptString", "id": "anypoint-client-secret", "description": "Anypoint connected app client secret", "password": true }
+  ],
+  "servers": {
+    "orders": {
+      "type": "http",
+      "url": "http://localhost:8081/mcp"
+    },
+    "mulesoft": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "mulesoft-mcp-server", "start"],
+      "env": {
+        "ANYPOINT_CLIENT_ID": "${input:anypoint-client-id}",
+        "ANYPOINT_CLIENT_SECRET": "${input:anypoint-client-secret}",
+        "ANYPOINT_REGION": "PROD_US"
+      }
+    }
+  }
+}

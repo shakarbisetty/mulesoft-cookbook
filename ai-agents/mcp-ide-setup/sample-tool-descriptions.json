@@ -1,0 +1,61 @@
+{
+  "tools": [
+    {
+      "name": "get-order-status",
+      "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,10}$", "description": "The order id exactly as the customer gave it, for example ORD-7741" }
+        },
+        "required": ["orderId"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get-order",
+      "description": "Gets order data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "orderId": { "type": "string" } },
+        "required": ["orderId"]
+      }
+    },
+    {
+      "name": "get-order-details",
+      "description": "Gets order data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "id": { "type": "string", "description": "Order id" } },
+        "required": ["id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cancel-order",
+      "description": "Order cancellation for a given order and an optional reason code from the list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": { "type": "string", "pattern": "^ORD-[0-9]{4,10}$", "description": "The order id, for example ORD-7741" },
+          "reasonCode": { "type": "string", "description": "Why the order is cancelled" }
+        },
+        "required": ["orderId", "reason"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list-orders-for-customer",
+      "description": "List the open orders of one customer, newest first, at most 20. Read-only. Use it when a customer asks about their orders and has not given an order id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customerId": { "type": "string", "pattern": "^C-[0-9]{1,8}$", "description": "The customer id, for example C-9" },
+          "status": { "type": "string", "enum": ["open", "all"], "description": "Which orders to list. Leave out for open orders only." }
+        },
+        "required": ["customerId"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

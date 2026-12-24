@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "orders": {
+      "url": "http://localhost:8081/mcp"
+    },
+    "mulesoft": {
+      "command": "npx",
+      "args": ["-y", "mulesoft-mcp-server", "start"],
+      "env": {
+        "ANYPOINT_CLIENT_ID": "${env:ANYPOINT_CLIENT_ID}",
+        "ANYPOINT_CLIENT_SECRET": "${env:ANYPOINT_CLIENT_SECRET}",
+        "ANYPOINT_REGION": "PROD_US"
+      }
+    }
+  }
+}
