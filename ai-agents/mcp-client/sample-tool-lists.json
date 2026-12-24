@@ -1,0 +1,23 @@
+[
+  { "case": "the tool is there, same arguments",
+    "expect": { "name": "get-order-status", "sends": ["orderId"] },
+    "tools": [ { "name": "get-order-status", "description": "Look up the current status of one order, by order id. Read-only.",
+                 "inputSchema": { "type": "object", "properties": { "orderId": { "type": "string" } }, "required": ["orderId"], "additionalProperties": false } },
+               { "name": "list-open-orders", "description": "List open orders for a customer.",
+                 "inputSchema": { "type": "object", "properties": { "customerId": { "type": "string" } }, "required": ["customerId"] } } ] },
+  { "case": "the tool was renamed",
+    "expect": { "name": "get-order-status", "sends": ["orderId"] },
+    "tools": [ { "name": "get_order_status", "description": "Look up the current status of one order.",
+                 "inputSchema": { "type": "object", "properties": { "orderId": { "type": "string" } }, "required": ["orderId"] } } ] },
+  { "case": "a new required argument was added",
+    "expect": { "name": "get-order-status", "sends": ["orderId"] },
+    "tools": [ { "name": "get-order-status", "description": "Look up the current status of one order.",
+                 "inputSchema": { "type": "object", "properties": { "orderId": { "type": "string" }, "region": { "type": "string" } }, "required": ["orderId", "region"], "additionalProperties": false } } ] },
+  { "case": "the flow sends an argument the tool does not take",
+    "expect": { "name": "get-order-status", "sends": ["orderId", "customer"] },
+    "tools": [ { "name": "get-order-status", "description": "Look up the current status of one order.",
+                 "inputSchema": { "type": "object", "properties": { "orderId": { "type": "string" } }, "required": ["orderId"], "additionalProperties": false } } ] },
+  { "case": "the server lists no tools",
+    "expect": { "name": "get-order-status", "sends": ["orderId"] },
+    "tools": [] }
+]

@@ -1,0 +1,14 @@
+[
+  { "case": "the tool answered",              "kind": "result", "result": { "isError": false, "contents": [ { "type": "text", "text": "{\"orderId\": \"ORD-7741\",\"status\": \"in transit\",\"estimatedDelivery\": \"2026-12-23\",\"itemCount\": 2}" } ] } },
+  { "case": "tool said: no such order",       "kind": "result", "result": { "isError": true,  "contents": [ { "type": "text", "text": "No order ORD-0000 was found. Check the order id with the customer. Do not retry with the same id." } ] } },
+  { "case": "tool said: retry after 30",      "kind": "result", "result": { "isError": true,  "contents": [ { "type": "text", "text": "The order system is not available. Retry after 30 seconds." } ] } },
+  { "case": "tool said: retry once",          "kind": "result", "result": { "isError": true,  "contents": [ { "type": "text", "text": "The order system is not available. Retry once after a short wait." } ] } },
+  { "case": "tool said: try again in a bit",  "kind": "result", "result": { "isError": true,  "contents": [ { "type": "text", "text": "The order system is busy. Please try again in half a minute." } ] } },
+  { "case": "empty result",                   "kind": "result", "result": { "isError": false, "contents": [] } },
+  { "case": "connection refused",             "kind": "error", "errorType": "MCP:CONNECTIVITY", "toolReadOnly": true },
+  { "case": "timeout, tool only reads",       "kind": "error", "errorType": "MCP:REQUEST_TIMEOUT", "toolReadOnly": true },
+  { "case": "timeout, tool changes something","kind": "error", "errorType": "MCP:REQUEST_TIMEOUT", "toolReadOnly": false },
+  { "case": "401 from the server",            "kind": "error", "errorType": "MCP:UNAUTHORIZED", "toolReadOnly": true },
+  { "case": "arguments refused",              "kind": "error", "errorType": "MCP:INVALID_PARAMS", "toolReadOnly": true },
+  { "case": "no such tool",                   "kind": "error", "errorType": "MCP:METHOD_NOT_FOUND", "toolReadOnly": true }
+]

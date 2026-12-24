@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sketch. It has NOT been run on a Mule runtime. Element names follow the
+     MCP Connector 1.7 reference and examples pages (read 22 Dec 2026). The
+     reference gives display names for the timeout ("Request Timeout"); the
+     attribute names below are my reading of them. -->
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core">
+
+    <!-- The remote MCP server: here, the get-order-status server from mcp-server-basics. -->
+    <mcp:client-config name="Orders_MCP_Client" clientName="orders-flow" clientVersion="1.0.0">
+        <mcp:streamable-http-client-connection serverUrl="${orders.mcp.url}" mcpEndpointPath="/mcp"
+                                               requestTimeout="10" requestTimeoutUnit="SECONDS">
+            <mcp:default-request-headers>
+                <mcp:default-request-header key="Authorization" value="Bearer ${secure::orders.mcp.token}" />
+            </mcp:default-request-headers>
+        </mcp:streamable-http-client-connection>
+    </mcp:client-config>
+
+    <!-- 1. List the tools and check the one this app depends on. Run it at start-up
+            and on a schedule, not before every call. -->
+    <flow name="check-orders-tool">
+        <scheduler>
+            <scheduling-strategy><fixed-frequency frequency="15" timeUnit="MINUTES" /></scheduling-strategy>
+        </scheduler>
+        <mcp:list-tools config-ref="Orders_MCP_Client" />
+        <!-- list-tools returns the array of tools itself -->
+        <set-payload value="#[{ tools: payload, expect: { name: 'get-order-status', sends: ['orderId'] } }]" />
+        <ee:transform>
+            <ee:message><ee:set-payload resource="check-tool.dwl" /></ee:message>
+        </ee:transform>
+        <choice>
+            <when expression="#[not payload.ok]">
+                <raise-error type="APP:TOOL_CONTRACT" description="#[payload.problems joinBy '; ']" />
+            </when>
+        </choice>
+    </flow>
+
+    <!-- 2. Call the tool. Both kinds of failure end up in one place. -->
+    <sub-flow name="get-order-status-via-mcp">
+        <try>
+            <mcp:call-tool config-ref="Orders_MCP_Client" toolName="get-order-status" extractStructuredContent="false">
+                <mcp:arguments><![CDATA[#[{ orderId: vars.orderId }]]]></mcp:arguments>
+            </mcp:call-tool>
+            <set-payload value="#[{ kind: 'result', result: payload }]" />
+            <error-handler>
+                <on-error-continue type="ANY">
+                    <set-payload value="#[{ kind: 'error', toolReadOnly: true,
+                        errorType: error.errorType.namespace ++ ':' ++ error.errorType.identifier }]" />
+                </on-error-continue>
+            </error-handler>
+        </try>
+        <ee:transform>
+            <ee:message><ee:set-payload resource="call-outcome.dwl" /></ee:message>
+        </ee:transform>
+        <!-- payload.next is now use, retry or stop. Retries go through the backoff
+             and the circuit breaker from error-handling/, not through a loop here. -->
+    </sub-flow>
+</mule>
