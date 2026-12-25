@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "2025-06-18",
+  "transport": {
+    "kind": "streamableHttp",
+    "path": "/mcp"
+  },
+  "tools": [
+    {
+      "name": "get-order-status",
+      "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "pattern": "^ORD-[0-9]{4,10}$",
+            "description": "The order id exactly as the customer gave it, for example ORD-7741"
+          }
+        },
+        "required": ["orderId"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

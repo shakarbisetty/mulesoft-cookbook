@@ -1,0 +1,667 @@
+[
+ {
+  "case": "first publish, complete card",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.0",
+   "previousVersion": null,
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": null,
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "first publish, no owner and no reviewer",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "",
+   "contact": "",
+   "version": "1.0.0",
+   "previousVersion": null,
+   "lifecycle": "stable",
+   "reviewedBy": "",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": null,
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "reviewed by its own owner",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.0",
+   "previousVersion": null,
+   "lifecycle": "stable",
+   "reviewedBy": "orders-integration-team",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": null,
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "description reworded, published as 1.0.1",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.1",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only, safe to repeat. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "new optional argument, published as 1.0.1",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.1",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       },
+       "includeItems": {
+        "type": "boolean",
+        "description": "Set to true to include the order lines. Leave out for status only."
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "new tool, published as 1.1.0",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.1.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "list-orders-for-customer",
+     "description": "List the open orders of one customer, newest first, at most 20. Read-only. Use it when a customer asks about their orders and has not given an order id.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "customerId": {
+        "type": "string",
+        "pattern": "^C-[0-9]{1,8}$",
+        "description": "The customer id, for example C-9"
+       }
+      },
+      "required": [
+       "customerId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "new required argument, published as 1.1.0",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.1.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       },
+       "customerId": {
+        "type": "string",
+        "pattern": "^C-[0-9]{1,8}$",
+        "description": "The customer id, for example C-9"
+       }
+      },
+      "required": [
+       "orderId",
+       "customerId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "tool renamed, published as 1.0.1",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.1",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-state",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "tool renamed, published as 2.0.0",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "2.0.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-state",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "changed, but the version stayed 1.0.0",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "stable",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       },
+       "includeItems": {
+        "type": "boolean",
+        "description": "Set to true to include the order lines. Leave out for status only."
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "deprecated with no replacement and no date",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "deprecated",
+   "reviewedBy": "platform-review",
+   "replacedBy": null,
+   "sunsetDate": null
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "case": "deprecated on purpose",
+  "card": {
+   "assetId": "orders-mcp-server",
+   "owner": "orders-integration-team",
+   "contact": "orders-integration@example.com",
+   "version": "1.0.0",
+   "previousVersion": "1.0.0",
+   "lifecycle": "deprecated",
+   "reviewedBy": "platform-review",
+   "replacedBy": "orders-mcp-server 2.0.0",
+   "sunsetDate": "2027-03-31"
+  },
+  "previous": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  "current": {
+   "tools": [
+    {
+     "name": "get-order-status",
+     "description": "Look up the current status and estimated delivery date of one order, by order id. Read-only. Use it when a customer asks where an order is. It does not change the order.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "orderId": {
+        "type": "string",
+        "pattern": "^ORD-[0-9]{4,10}$",
+        "description": "The order id exactly as the customer gave it, for example ORD-7741"
+       }
+      },
+      "required": [
+       "orderId"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ }
+]
