@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sketch. It has NOT been run on a Mule runtime.
+     It shows the order of the work, not where to attach it: for a Streamable
+     HTTP MCP server the connector documentation (read 25 Dec 2026) has no
+     server-side authentication example, so this sub-flow is not wired to a
+     tool listener here. See the README for the gateway route. -->
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns:os="http://www.mulesoft.org/schema/mule/os">
+
+    <!-- The authorization server's introspection endpoint (RFC 7662). -->
+    <http:request-config name="Authorization_Server">
+        <http:request-connection host="${auth.host}" port="443" protocol="HTTPS">
+            <http:authentication>
+                <http:basic-authentication username="${introspect.client.id}" password="${secure::introspect.client.secret}" />
+            </http:authentication>
+        </http:request-connection>
+    </http:request-config>
+
+    <!-- A short-lived cache of good answers, keyed by a hash of the token. -->
+    <os:object-store name="token-decisions" persistent="false" entryTtl="60" entryTtlUnit="SECONDS" />
+
+    <!-- In:  vars.bearerToken (may be null), vars.mcpMethod, vars.toolName
+         Out: payload = the result of token-decision.dwl -->
+    <sub-flow name="decide-on-token">
+        <choice>
+            <when expression="#[vars.bearerToken == null]">
+                <set-variable variableName="introspection" value="#[null]" />
+            </when>
+            <otherwise>
+                <http:request method="POST" config-ref="Authorization_Server" path="${introspect.path}">
+                    <http:body><![CDATA[#[output application/x-www-form-urlencoded --- { token: vars.bearerToken }]]]></http:body>
+                </http:request>
+                <set-variable variableName="introspection" value="#[payload]" />
+            </otherwise>
+        </choice>
+
+        <set-payload value="#[{
+            request: { method: vars.mcpMethod, tool: vars.toolName },
+            token: vars.introspection,
+            now: now() as Number { unit: 'seconds' },
+            config: p('mcp.auth') }]" />
+        <ee:transform>
+            <ee:message>
+                <ee:set-payload resource="token-decision.dwl" />
+            </ee:message>
+        </ee:transform>
+        <!-- payload.status is 200, 401 or 403. For 401 and 403 send
+             payload.wwwAuthenticate as the WWW-Authenticate header. -->
+    </sub-flow>
+</mule>

@@ -1,0 +1,578 @@
+[
+ {
+  "case": "no token",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": null,
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "token is not active",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": false
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "expired a minute ago",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798199940,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "issued by another authorization server",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://login.other.example",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "valid, but issued for a different API",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://api.example.com/billing",
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "read scope, read tool",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "read scope, list the tools",
+  "request": {
+   "method": "tools/list"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "read scope, write tool",
+  "request": {
+   "method": "tools/call",
+   "tool": "cancel-order"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "write scope, write tool",
+  "request": {
+   "method": "tools/call",
+   "tool": "cancel-order"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:write",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "write scope, read tool",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:write",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "no scopes at all",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "a tool with no scope mapping",
+  "request": {
+   "method": "tools/call",
+   "tool": "refund-order"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read orders:write",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "audience is a list that includes this server",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": [
+    "https://api.example.com/billing",
+    "https://mcp.example.com/mcp"
+   ],
+   "scope": "orders:read",
+   "exp": 1798200900,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ },
+ {
+  "case": "valid, 20 seconds left",
+  "request": {
+   "method": "tools/call",
+   "tool": "get-order-status"
+  },
+  "token": {
+   "active": true,
+   "iss": "https://auth.example.com",
+   "aud": "https://mcp.example.com/mcp",
+   "scope": "orders:read",
+   "exp": 1798200020,
+   "client_id": "support-agent",
+   "sub": "user-4821"
+  },
+  "now": 1798200000,
+  "config": {
+   "resource": "https://mcp.example.com/mcp",
+   "issuer": "https://auth.example.com",
+   "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+   "baseScopes": [
+    "orders:read"
+   ],
+   "toolScopes": {
+    "get-order-status": [
+     "orders:read"
+    ],
+    "list-orders-for-customer": [
+     "orders:read"
+    ],
+    "cancel-order": [
+     "orders:write"
+    ]
+   },
+   "implies": {
+    "orders:write": [
+     "orders:read"
+    ]
+   },
+   "cacheSeconds": 60
+  }
+ }
+]

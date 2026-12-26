@@ -1,0 +1,7 @@
+{
+  "resource": "https://mcp.example.com/mcp",
+  "authorization_servers": ["https://auth.example.com"],
+  "scopes_supported": ["orders:read"],
+  "bearer_methods_supported": ["header"],
+  "resource_name": "Orders MCP Server"
+}

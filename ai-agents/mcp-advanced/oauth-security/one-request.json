@@ -1,0 +1,41 @@
+{
+ "request": {
+  "method": "tools/call",
+  "tool": "cancel-order"
+ },
+ "token": {
+  "active": true,
+  "iss": "https://auth.example.com",
+  "aud": "https://mcp.example.com/mcp",
+  "scope": "orders:read",
+  "exp": 1798200900,
+  "client_id": "support-agent",
+  "sub": "user-4821"
+ },
+ "now": 1798200000,
+ "config": {
+  "resource": "https://mcp.example.com/mcp",
+  "issuer": "https://auth.example.com",
+  "metadataUrl": "https://mcp.example.com/.well-known/oauth-protected-resource",
+  "baseScopes": [
+   "orders:read"
+  ],
+  "toolScopes": {
+   "get-order-status": [
+    "orders:read"
+   ],
+   "list-orders-for-customer": [
+    "orders:read"
+   ],
+   "cancel-order": [
+    "orders:write"
+   ]
+  },
+  "implies": {
+   "orders:write": [
+    "orders:read"
+   ]
+  },
+  "cacheSeconds": 60
+ }
+}
