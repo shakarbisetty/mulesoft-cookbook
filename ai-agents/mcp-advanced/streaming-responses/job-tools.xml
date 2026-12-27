@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sketch. It has NOT been run on a Mule runtime.
+     Two tools in place of one slow tool: start-export answers at once with
+     a job id, get-export-status reads the job. The work runs in an async
+     scope and writes its state to an object store. -->
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+      xmlns:os="http://www.mulesoft.org/schema/mule/os">
+
+    <!-- Job state outlives the request, and the replica that started it. -->
+    <os:object-store name="export-jobs" persistent="true" entryTtl="1" entryTtlUnit="HOURS" />
+
+    <flow name="start-export-tool">
+        <mcp:tool-listener config-ref="orders-mcp-server" name="start-export">
+            <mcp:description>Start an export of orders for a date range. Returns a jobId straight away; the export itself takes about a minute. Call get-export-status with the jobId to see progress and to get the result. Starting twice starts two exports.</mcp:description>
+            <mcp:parameters-schema><![CDATA[{
+  "type": "object",
+  "properties": {
+    "from": { "type": "string", "format": "date" },
+    "to":   { "type": "string", "format": "date" }
+  },
+  "required": ["from", "to"],
+  "additionalProperties": false
+}]]></mcp:parameters-schema>
+            <mcp:responses>
+                <mcp:text-tool-response-content text="#[payload.text]" />
+            </mcp:responses>
+            <mcp:on-error-responses>
+                <mcp:text-tool-response-content text="#[error.description]" />
+            </mcp:on-error-responses>
+        </mcp:tool-listener>
+
+        <set-variable variableName="jobId" value="#['job-' ++ uuid()]" />
+        <os:store key="#[vars.jobId]" objectStore="export-jobs">
+            <os:value>#[{ status: 'running', done: 0, total: 5 }]</os:value>
+        </os:store>
+        <async>
+            <flow-ref name="run-export" />
+        </async>
+        <set-payload value="#[{ text: write({ jobId: vars.jobId, status: 'running', pollAfterSeconds: 10 }, 'application/json') }]" />
+    </flow>
+
+    <flow name="get-export-status-tool">
+        <mcp:tool-listener config-ref="orders-mcp-server" name="get-export-status">
+            <mcp:description>Read the state of an export started with start-export. Read-only. Returns status (running, finished or failed), how many steps are done, and the result once finished. If status is running, wait pollAfterSeconds before asking again.</mcp:description>
+            <mcp:parameters-schema><![CDATA[{
+  "type": "object",
+  "properties": { "jobId": { "type": "string", "pattern": "^job-[0-9a-f-]{36}$" } },
+  "required": ["jobId"],
+  "additionalProperties": false
+}]]></mcp:parameters-schema>
+            <mcp:responses>
+                <mcp:text-tool-response-content text="#[payload.text]" />
+            </mcp:responses>
+            <mcp:on-error-responses>
+                <mcp:text-tool-response-content text="#[error.description]" />
+            </mcp:on-error-responses>
+        </mcp:tool-listener>
+
+        <os:retrieve key="#[payload.jobId]" objectStore="export-jobs" />
+        <set-payload value="#[{ text: write(payload ++ { pollAfterSeconds: 10 }, 'application/json') }]" />
+    </flow>
+
+    <!-- The slow part. Each step updates the job so the status tool has something to say. -->
+    <sub-flow name="run-export">
+        <logger level="INFO" message="#['export ' ++ vars.jobId ++ ' started']" />
+        <!-- ... the real work, updating export-jobs after each step,
+             and storing status 'finished' with the result, or 'failed' with a reason ... -->
+    </sub-flow>
+</mule>

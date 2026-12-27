@@ -1,0 +1,503 @@
+[
+ {
+  "case": "five progress events, then the result",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 2,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 3,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 4,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 5,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "no progress asked, none sent, one result",
+  "request": {
+   "id": 7,
+   "progressToken": null
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "progress asked, server sends none",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "total unknown, progress still goes up",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 200
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 900
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1400
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "the old recipe: partial results with isPartial",
+  "request": {
+   "id": 7,
+   "progressToken": null
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "rows 1-100"
+      }
+     ],
+     "isPartial": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "rows 101-200"
+      }
+     ],
+     "isPartial": true
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Query complete"
+      }
+     ],
+     "isPartial": false
+    }
+   }
+  ]
+ },
+ {
+  "case": "progress sent without being asked",
+  "request": {
+   "id": 7,
+   "progressToken": null
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-x",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "progress repeats a value",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 2,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 2,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 3,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "progress goes backwards",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 40,
+     "total": 100
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 25,
+     "total": 100
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "another request's token",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-8",
+     "progress": 2,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "progress after the result",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 2,
+     "total": 5
+    }
+   }
+  ]
+ },
+ {
+  "case": "the stream breaks before the result",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 2,
+     "total": 5
+    }
+   }
+  ]
+ },
+ {
+  "case": "the server asks the client something on the stream",
+  "request": {
+   "id": 7,
+   "progressToken": "tok-7"
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "method": "notifications/progress",
+    "params": {
+     "progressToken": "tok-7",
+     "progress": 1,
+     "total": 5
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 99,
+    "method": "elicitation/create",
+    "params": {
+     "message": "Which region?"
+    }
+   },
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "resultType": "complete",
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "case": "a result without resultType",
+  "request": {
+   "id": 7,
+   "progressToken": null
+  },
+  "events": [
+   {
+    "jsonrpc": "2.0",
+    "id": 7,
+    "result": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Export finished: 5,000 orders."
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

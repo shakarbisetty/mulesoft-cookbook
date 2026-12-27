@@ -1,0 +1,66 @@
+{
+ "request": {
+  "id": 7,
+  "progressToken": "tok-7"
+ },
+ "events": [
+  {
+   "jsonrpc": "2.0",
+   "method": "notifications/progress",
+   "params": {
+    "progressToken": "tok-7",
+    "progress": 1,
+    "total": 5
+   }
+  },
+  {
+   "jsonrpc": "2.0",
+   "method": "notifications/progress",
+   "params": {
+    "progressToken": "tok-7",
+    "progress": 2,
+    "total": 5
+   }
+  },
+  {
+   "jsonrpc": "2.0",
+   "method": "notifications/progress",
+   "params": {
+    "progressToken": "tok-7",
+    "progress": 3,
+    "total": 5
+   }
+  },
+  {
+   "jsonrpc": "2.0",
+   "method": "notifications/progress",
+   "params": {
+    "progressToken": "tok-7",
+    "progress": 4,
+    "total": 5
+   }
+  },
+  {
+   "jsonrpc": "2.0",
+   "method": "notifications/progress",
+   "params": {
+    "progressToken": "tok-7",
+    "progress": 5,
+    "total": 5
+   }
+  },
+  {
+   "jsonrpc": "2.0",
+   "id": 7,
+   "result": {
+    "resultType": "complete",
+    "content": [
+     {
+      "type": "text",
+      "text": "Export finished: 5,000 orders."
+     }
+    ]
+   }
+  }
+ ]
+}
