@@ -1,0 +1,188 @@
+[
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {},
+  "case": "trace context in _meta"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {},
+  "headers": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "case": "trace context in the HTTP header only"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "case": "both, and they agree"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {
+   "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+  },
+  "case": "both, and they disagree"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {},
+  "headers": {},
+  "case": "nothing sent"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {},
+  "headers": {
+   "traceparent": "3f2a1c9e-7b64-4d2a-9c1e-5a8b7d6e4f10"
+  },
+  "case": "v1.0 of this recipe: a correlation id in the header"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0AF7651916CD43DD8448EB211C80319C-00F067AA0BA902B7-01"
+  },
+  "headers": {},
+  "case": "upper-case hex"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-00000000000000000000000000000000-00f067aa0ba902b7-01"
+  },
+  "headers": {},
+  "case": "all-zero trace id"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "01-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {},
+  "case": "a version this script does not handle"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-00"
+  },
+  "headers": {},
+  "case": "not sampled: the flag is kept"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-9999"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01",
+   "baggage": "tenant=acme,case.id=INV-2031"
+  },
+  "headers": {},
+  "case": "case id arrives in baggage"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {},
+  "case": "no baggage: case id taken from the arguments"
+ },
+ {
+  "arguments": {
+   "invoiceId": "INV-2031"
+  },
+  "caseArgument": "invoiceId",
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "garbage",
+   "tracestate": "vendor=abc"
+  },
+  "headers": {},
+  "case": "tracestate with an invalid traceparent"
+ },
+ {
+  "arguments": {
+   "q": "overdue"
+  },
+  "caseArgument": null,
+  "newTraceId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "newSpanId": "bbbbbbbbbbbbbbb1",
+  "meta": {
+   "traceparent": "00-0af7651916cd43dd8448eb211c80319c-00f067aa0ba902b7-01"
+  },
+  "headers": {},
+  "case": "no case id anywhere"
+ }
+]

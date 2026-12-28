@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A sketch. It has NOT been run on a Mule runtime.
+     It shows where the case id and the trace id go in a tool flow.
+     If OpenTelemetry tracing is switched on in the runtime, the HTTP Request
+     operation passes the trace on by itself: remove the traceparent header
+     below and keep only the baggage and the logging variables. -->
+<mule xmlns="http://www.mulesoft.org/schema/mule/core"
+      xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+      xmlns:http="http://www.mulesoft.org/schema/mule/http"
+      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+      xmlns:tracing="http://www.mulesoft.org/schema/mule/tracing">
+
+    <flow name="get-invoice-status-tool">
+        <mcp:tool-listener config-ref="orders-mcp-server" name="get-invoice-status">
+            <mcp:description>Look up the payment status of one invoice, by invoice id. Read-only.</mcp:description>
+            <mcp:parameters-schema><![CDATA[{
+  "type": "object",
+  "properties": { "invoiceId": { "type": "string", "pattern": "^INV-[0-9]{4}$" } },
+  "required": ["invoiceId"],
+  "additionalProperties": false
+}]]></mcp:parameters-schema>
+            <mcp:responses>
+                <mcp:text-tool-response-content text="#[payload.text]" />
+            </mcp:responses>
+            <mcp:on-error-responses>
+                <mcp:text-tool-response-content text="#[error.description]" />
+            </mcp:on-error-responses>
+        </mcp:tool-listener>
+
+        <set-variable variableName="arguments" value="#[payload]" />
+
+        <!-- Work out the trace context and the case id.
+             The documentation says additionalProperties carries the request
+             headers. I found nothing that hands the flow the request's _meta,
+             so meta is left empty here. -->
+        <ee:transform>
+            <ee:variables>
+                <ee:set-variable variableName="trace" resource="trace-context.dwl" />
+            </ee:variables>
+        </ee:transform>
+
+        <!-- Every log line this flow writes now carries both ids. -->
+        <tracing:set-logging-variable variableName="trace_id" value="#[vars.trace.log.trace_id]" />
+        <tracing:set-logging-variable variableName="case_id" value="#[vars.trace.log.case_id default '']" />
+        <logger level="INFO" message="#['tool get-invoice-status started']" />
+
+        <http:request method="GET" config-ref="Invoices_API" path="#['/invoices/' ++ vars.arguments.invoiceId]">
+            <http:headers><![CDATA[#[vars.trace.outgoing]]]></http:headers>
+        </http:request>
+
+        <logger level="INFO" message="#['tool get-invoice-status finished']" />
+        <set-payload value="#[{ text: write(payload, 'application/json') }]" />
+    </flow>
+</mule>
