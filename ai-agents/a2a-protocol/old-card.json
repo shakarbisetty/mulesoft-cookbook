@@ -1,0 +1,31 @@
+{
+ "name": "Financial Analysis Agent",
+ "description": "Analyzes financial data and generates reports",
+ "version": "1.0.0",
+ "url": "https://finance-agent.example.com/a2a",
+ "capabilities": {
+  "streaming": true,
+  "pushNotifications": true
+ },
+ "defaultInputModes": [
+  "text/plain",
+  "application/json"
+ ],
+ "defaultOutputModes": [
+  "application/json"
+ ],
+ "skills": [
+  {
+   "id": "financial_analysis",
+   "name": "Financial Analysis",
+   "description": "Analyzes financial statements and market data",
+   "tags": [
+    "finance",
+    "analysis"
+   ],
+   "examples": [
+    "Analyze Q4 revenue trends"
+   ]
+  }
+ ]
+}

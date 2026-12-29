@@ -1,0 +1,589 @@
+[
+ {
+  "case": "a 1.0 card",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "the card v1.0 of this guide showed (A2A 0.3)",
+  "card": {
+   "name": "Financial Analysis Agent",
+   "description": "Analyzes financial data and generates reports",
+   "version": "1.0.0",
+   "url": "https://finance-agent.example.com/a2a",
+   "capabilities": {
+    "streaming": true,
+    "pushNotifications": true
+   },
+   "defaultInputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "financial_analysis",
+     "name": "Financial Analysis",
+     "description": "Analyzes financial statements and market data",
+     "tags": [
+      "finance",
+      "analysis"
+     ],
+     "examples": [
+      "Analyze Q4 revenue trends"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "a 0.3 card with every old field",
+  "card": {
+   "name": "Financial Analysis Agent",
+   "description": "Analyzes financial data and generates reports",
+   "version": "1.0.0",
+   "url": "https://finance-agent.example.com/a2a",
+   "capabilities": {
+    "streaming": true,
+    "pushNotifications": true
+   },
+   "defaultInputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "defaultOutputModes": [
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "financial_analysis",
+     "name": "Financial Analysis",
+     "description": "Analyzes financial statements and market data",
+     "tags": [
+      "finance",
+      "analysis"
+     ],
+     "examples": [
+      "Analyze Q4 revenue trends"
+     ]
+    }
+   ],
+   "protocolVersion": "0.3.0",
+   "preferredTransport": "JSONRPC",
+   "additionalInterfaces": [
+    {
+     "url": "https://finance-agent.example.com/grpc",
+     "transport": "GRPC"
+    }
+   ],
+   "supportsAuthenticatedExtendedCard": true
+  }
+ },
+ {
+  "case": "half migrated: interfaces added, url kept",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ],
+   "url": "https://carrier-agent.example.com/a2a"
+  }
+ },
+ {
+  "case": "interface without a protocol version",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "protocol version written as 1.0.0",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "two interfaces, 1.0 and 0.3",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    },
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "0.3"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "plain http address",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "http://carrier-agent.internal:8081/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "no skills",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": []
+  }
+ },
+ {
+  "case": "a skill with no tags and no examples",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date."
+    }
+   ]
+  }
+ },
+ {
+  "case": "no security schemes",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "description": "Books carrier pickups for shipments and answers questions about pickup hours.",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "case": "no description",
+  "card": {
+   "name": "Carrier Booking Agent",
+   "version": "1.0.0",
+   "supportedInterfaces": [
+    {
+     "url": "https://carrier-agent.example.com/a2a",
+     "protocolBinding": "JSONRPC",
+     "protocolVersion": "1.0"
+    }
+   ],
+   "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+   },
+   "defaultInputModes": [
+    "text/plain"
+   ],
+   "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+   ],
+   "securitySchemes": {
+    "oauth": {
+     "oauth2SecurityScheme": {
+      "flows": {
+       "clientCredentials": {
+        "tokenUrl": "https://login.example.com/token",
+        "scopes": {
+         "pickup.book": "Book pickups"
+        }
+       }
+      }
+     }
+    }
+   },
+   "skills": [
+    {
+     "id": "book-pickup",
+     "name": "Book a pickup",
+     "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+     "tags": [
+      "logistics",
+      "booking"
+     ],
+     "examples": [
+      "Book a pickup for SHP-4471 on 2027-01-06"
+     ]
+    }
+   ]
+  }
+ }
+]
