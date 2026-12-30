@@ -1,0 +1,46 @@
+{
+ "name": "Carrier Booking Agent",
+ "description": "Books carrier pickups for shipments.",
+ "version": "2.0.0",
+ "provider": {
+  "organization": "Example Logistics",
+  "url": "https://example.com"
+ },
+ "supportedInterfaces": [
+  {
+   "url": "https://carrier-agent.example.com/a2a",
+   "protocolBinding": "JSONRPC",
+   "protocolVersion": "1.0"
+  }
+ ],
+ "capabilities": {
+  "streaming": false,
+  "pushNotifications": false
+ },
+ "defaultInputModes": [
+  "text/plain"
+ ],
+ "defaultOutputModes": [
+  "text/plain",
+  "application/json"
+ ],
+ "securitySchemes": {
+  "placeholder": {
+   "note": "shape not checked"
+  }
+ },
+ "skills": [
+  {
+   "id": "book-pickup",
+   "name": "Book a pickup",
+   "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+   "tags": [
+    "logistics",
+    "booking"
+   ],
+   "examples": [
+    "Book a pickup for SHP-4471 on 2027-01-06"
+   ]
+  }
+ ]
+}

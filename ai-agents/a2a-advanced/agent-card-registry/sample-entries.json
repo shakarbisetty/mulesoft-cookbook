@@ -1,0 +1,686 @@
+{
+ "today": "2026-12-29",
+ "entries": [
+  {
+   "case": "a complete, approved entry",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "no owner",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "",
+    "contact": "",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "still pending",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "pending",
+    "submittedBy": "asha",
+    "reviewedBy": null,
+    "reviewedOn": null,
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "approved by the submitter",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "asha",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "approved with no reviewer recorded",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": null,
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "last reviewed 14 months ago",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2025-10-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "a 90-day review cycle, reviewed 4 months ago",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-08-25",
+    "reviewEveryDays": 90,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "approved, no authentication declared",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "the card v1.0 of this recipe showed",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Order Management Agent",
+     "description": "Handles order creation, status tracking, and modifications",
+     "url": "https://agents.example.com/order-agent",
+     "version": "1.0.0",
+     "capabilities": {
+      "streaming": true,
+      "pushNotifications": true
+     },
+     "skills": [
+      {
+       "name": "create-order",
+       "description": "Create a new customer order"
+      },
+      {
+       "name": "track-order",
+       "description": "Get current order status"
+      },
+      {
+       "name": "cancel-order",
+       "description": "Cancel a pending order"
+      }
+     ],
+     "authentication": {
+      "type": "oauth2",
+      "tokenUrl": "https://auth.example.com/token"
+     }
+    }
+   }
+  },
+  {
+   "case": "a skill with no tags",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "version written as v2",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "approved",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "v2",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "case": "deprecated",
+   "entry": {
+    "key": "carrier-booking",
+    "owner": "logistics",
+    "contact": "logistics-agents@example.com",
+    "status": "deprecated",
+    "submittedBy": "asha",
+    "reviewedBy": "ravi",
+    "reviewedOn": "2026-11-20",
+    "reviewEveryDays": 180,
+    "card": {
+     "name": "Carrier Booking Agent",
+     "description": "Books carrier pickups for shipments.",
+     "version": "2.0.0",
+     "provider": {
+      "organization": "Example Logistics",
+      "url": "https://example.com"
+     },
+     "supportedInterfaces": [
+      {
+       "url": "https://carrier-agent.example.com/a2a",
+       "protocolBinding": "JSONRPC",
+       "protocolVersion": "1.0"
+      }
+     ],
+     "capabilities": {
+      "streaming": false,
+      "pushNotifications": false
+     },
+     "defaultInputModes": [
+      "text/plain"
+     ],
+     "defaultOutputModes": [
+      "text/plain",
+      "application/json"
+     ],
+     "securitySchemes": {
+      "placeholder": {
+       "note": "shape not checked"
+      }
+     },
+     "skills": [
+      {
+       "id": "book-pickup",
+       "name": "Book a pickup",
+       "description": "Books a carrier pickup for one shipment. Needs a shipment id and a pickup date.",
+       "tags": [
+        "logistics",
+        "booking"
+       ],
+       "examples": [
+        "Book a pickup for SHP-4471 on 2027-01-06"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
