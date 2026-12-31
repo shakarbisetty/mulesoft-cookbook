@@ -1,0 +1,559 @@
+[
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "A complete hand-off"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "No case ID"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291"
+          }
+        }
+      }
+    },
+    "label": "No hop count and no path"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 4,
+            "path": [
+              "shipment-desk",
+              "tracking",
+              "notice"
+            ]
+          }
+        }
+      }
+    },
+    "label": "Hop 4, limit 3"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 3,
+            "path": [
+              "shipment-desk",
+              "booking",
+              "tracking"
+            ]
+          }
+        }
+      }
+    },
+    "label": "The target is already in the path"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "An agent the desk may not call"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "refund-customer",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "A skill the target does not list"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 6
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "The seventh hand-off on a budget of six"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "method": "tasks/send",
+      "params": {
+        "task": {
+          "message": {
+            "role": "user",
+            "parts": [
+              {
+                "type": "text",
+                "text": "Book a new pickup for SHP-4471"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "label": "The request v1.0 of this recipe showed"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "user",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "Role written as user"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. Customer: my shipment is late. Agent: let me check. "
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          }
+        }
+      }
+    },
+    "label": "The whole conversation pasted into the hand-off"
+  },
+  {
+    "rules": {
+      "maxHop": 3,
+      "budget": 6
+    },
+    "desk": {
+      "name": "shipment-desk",
+      "mayCall": [
+        "tracking",
+        "booking",
+        "notice"
+      ],
+      "handOffsSoFar": 1
+    },
+    "target": {
+      "name": "booking",
+      "skills": [
+        "book-pickup",
+        "pickup-hours"
+      ]
+    },
+    "skill": "book-pickup",
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "SendMessage",
+      "params": {
+        "message": {
+          "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+          "role": "ROLE_USER",
+          "parts": [
+            {
+              "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+            }
+          ],
+          "metadata": {
+            "caseId": "CASE-2291",
+            "hop": 1,
+            "path": [
+              "shipment-desk"
+            ]
+          },
+          "contextId": "5d0f6f0e-3a1b-4c7d-8e21-9a3b5c7d9e10"
+        }
+      }
+    },
+    "label": "The desk's own contextId sent along"
+  }
+]

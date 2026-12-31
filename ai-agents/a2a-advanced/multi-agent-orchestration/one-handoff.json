@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "maxHop": 3,
+    "budget": 6
+  },
+  "desk": {
+    "name": "shipment-desk",
+    "mayCall": [
+      "tracking",
+      "booking",
+      "notice"
+    ],
+    "handOffsSoFar": 1
+  },
+  "target": {
+    "name": "booking",
+    "skills": [
+      "book-pickup",
+      "pickup-hours"
+    ]
+  },
+  "skill": "book-pickup",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "SendMessage",
+    "params": {
+      "message": {
+        "messageId": "0b6a3c1e-7c2e-4a0b-9d55-1f4e1f6f8a10",
+        "role": "ROLE_USER",
+        "parts": [
+          {
+            "text": "Book a new pickup for SHP-4471 on 2027-01-06."
+          }
+        ],
+        "metadata": {
+          "caseId": "CASE-2291",
+          "hop": 1,
+          "path": [
+            "shipment-desk"
+          ]
+        }
+      }
+    }
+  }
+}
