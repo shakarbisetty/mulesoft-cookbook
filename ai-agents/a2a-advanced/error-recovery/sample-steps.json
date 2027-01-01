@@ -1,0 +1,345 @@
+[
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_COMPLETED",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Completed"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_FAILED",
+      "retryable": true
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Failed, marked retryable, first attempt"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 3,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_FAILED",
+      "retryable": true
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Failed, marked retryable, third attempt"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_FAILED",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Failed, not retryable, an earlier step booked a pickup"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_FAILED",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": null
+      }
+    ],
+    "label": "Failed, and the earlier step has no undo"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_FAILED",
+      "retryable": false
+    },
+    "earlier": [],
+    "label": "Failed on the first step, nothing to undo"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_REJECTED",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Rejected"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "no_answer"
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "No answer, the caller holds a task id"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": null,
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "no_answer"
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "No answer, no task id, same messageId kept"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": null,
+      "messageIdKept": false,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "no_answer"
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "No answer, no task id, no messageId kept"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_WORKING",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Still working"
+  },
+  {
+    "rules": {
+      "maxRetries": 2
+    },
+    "step": {
+      "agent": "notice",
+      "attempt": 1,
+      "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+      "messageIdKept": true,
+      "someoneCanAnswer": false
+    },
+    "result": {
+      "kind": "task",
+      "state": "TASK_STATE_INPUT_REQUIRED",
+      "retryable": false
+    },
+    "earlier": [
+      {
+        "agent": "tracking",
+        "effect": false,
+        "undo": null
+      },
+      {
+        "agent": "booking",
+        "effect": true,
+        "undo": "cancel pickup PU-4471"
+      }
+    ],
+    "label": "Input required and nobody there"
+  }
+]

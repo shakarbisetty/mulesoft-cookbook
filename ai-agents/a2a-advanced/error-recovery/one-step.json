@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "maxRetries": 2
+  },
+  "step": {
+    "agent": "notice",
+    "attempt": 1,
+    "taskId": "7c1f0a52-3f0e-4b7c-9a55-2f4e1f6f8a10",
+    "messageIdKept": true,
+    "someoneCanAnswer": false
+  },
+  "result": {
+    "kind": "task",
+    "state": "TASK_STATE_FAILED",
+    "retryable": false
+  },
+  "earlier": [
+    {
+      "agent": "tracking",
+      "effect": false,
+      "undo": null
+    },
+    {
+      "agent": "booking",
+      "effect": true,
+      "undo": "cancel pickup PU-4471"
+    }
+  ]
+}
