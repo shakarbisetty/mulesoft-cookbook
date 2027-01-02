@@ -1,0 +1,748 @@
+[
+  {
+    "name": "no change, no new version",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "typo fixed in the agent description, patch",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.4.1",
+      "description": "Quotes a price for a part number and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill added, minor",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.5.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        },
+        {
+          "id": "lead-time",
+          "name": "Lead time",
+          "description": "Days to deliver a part."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill added, patch",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.4.1",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        },
+        {
+          "id": "lead-time",
+          "name": "Lead time",
+          "description": "Days to deliver a part."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill description reworded, same version",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total includes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill description reworded, minor",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.5.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total includes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill removed, minor",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.5.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill removed, major",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "2.0.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        }
+      ]
+    }
+  },
+  {
+    "name": "A2A 0.3 interface dropped, minor",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.5.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "A2A 0.3 interface dropped, major",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "2.0.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "version raised, card otherwise the same",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "1.4.1",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    }
+  },
+  {
+    "name": "skill removed and another added, major",
+    "old": {
+      "name": "quote-agent",
+      "version": "1.4.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "stock",
+          "name": "Stock",
+          "description": "Units on hand for a part number."
+        }
+      ]
+    },
+    "new": {
+      "name": "quote-agent",
+      "version": "2.0.0",
+      "description": "Quotes a price for a part and a quantity.",
+      "documentationUrl": "https://docs.example.com/quote-agent",
+      "supportedInterfaces": [
+        {
+          "url": "https://agents.example.com/quote/v1",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        },
+        {
+          "url": "https://agents.example.com/quote/v1-legacy",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "0.3"
+        }
+      ],
+      "skills": [
+        {
+          "id": "quote",
+          "name": "Quote",
+          "description": "Price for a part number and quantity. Total excludes tax."
+        },
+        {
+          "id": "lead-time",
+          "name": "Lead time",
+          "description": "Days to deliver a part."
+        }
+      ]
+    }
+  }
+]
